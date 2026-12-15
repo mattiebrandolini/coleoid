@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coleoid-publishing"
+version = "0.1.0"
+description = "Reference code from Coleoid: a fail-closed prohibition grep, a quote verifier and an evidence-panel pipeline"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+coleoid-grep = "coleoid_publishing.grep.cli:main"
+coleoid-quote = "coleoid_publishing.quote.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["coleoid_publishing*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,41 @@
+# GENERIC base list: shapes and vocabulary that identify no one.
+# Every entry below is an INVENTED placeholder written for this example.
+# A real base list is yours to write; this one only shows the format.
+version: 1
+entries:
+  - id: example-ssn-shape
+    category: identity
+    kind: regex
+    case_sensitive: true
+    pattern: '{wl}\d{3}-\d{2}-\d{4}{wr}'
+    note: FAKE test pattern - the NNN-NN-NNNN shape of a national id number
+  - id: example-email-at-example-host
+    category: identity
+    kind: regex
+    case_sensitive: false
+    pattern: '{wl}[a-z0-9._%+-]+@example-host\.test{wr}'
+    note: FAKE - any address at the placeholder domain example-host.test
+  - id: example-private-dir
+    category: paths
+    kind: literal
+    case_sensitive: true
+    pattern: /srv/example-private/
+    note: FAKE - a directory that only exists on the example machine
+  - id: example-lan-port
+    category: infrastructure
+    kind: regex
+    case_sensitive: false
+    pattern: '{wl}example-host:\d{2,5}{wr}'
+    note: FAKE - a service on the placeholder host
+  - id: example-api-key-shape
+    category: credentials
+    kind: regex
+    case_sensitive: true
+    pattern: '{wl}EXK_[A-Z0-9]{20}{wr}'
+    note: FAKE - a made-up key shape (prefix EXK_ then 20 capitals or digits)
+  - id: example-chat-link
+    category: raw-records
+    kind: regex
+    case_sensitive: false
+    pattern: '{wl}chat-log://[A-Za-z0-9-]+'
+    note: FAKE - a made-up link scheme for a raw chat record

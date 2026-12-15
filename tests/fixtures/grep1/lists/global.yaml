@@ -1,0 +1,60 @@
+# FICTIONAL base list for the grep runner tests. Every entry is an INVENTED
+# placeholder (placeholder words, example-host, a made-up key shape); none
+# names a real person, machine, path or number. Block style on purpose: the
+# duplicate-key tests edit single lines of a copy.
+version: 1
+entries:
+  - id: fx-email-any
+    category: identity
+    kind: regex
+    case_sensitive: false
+    pattern: '{wl}[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}{wr}'
+    note: FAKE - any email address shape
+  - id: fx-private-dir
+    category: paths
+    kind: literal
+    case_sensitive: true
+    pattern: /srv/example-private/
+    note: FAKE - a directory that only exists on the example machine
+  - id: fx-host-port
+    category: infrastructure
+    kind: regex
+    case_sensitive: false
+    pattern: '{wl}example-host:\d{2,5}{wr}'
+    note: FAKE - a service on the placeholder host
+  - id: fx-zone-name
+    category: infrastructure
+    kind: regex
+    case_sensitive: true
+    pattern: '{wl}Placeholdia/[A-Z][A-Za-z_]+'
+    note: FAKE - a zone name in the invented area Placeholdia (a rule that needs a slash)
+  - id: fx-codename
+    category: internal-name
+    kind: word
+    case_sensitive: false
+    pattern: Gloamwick
+    note: FAKE - an invented internal codename
+  - id: fx-chat-link
+    category: raw-records
+    kind: regex
+    case_sensitive: false
+    pattern: '{wl}chat-log://[A-Za-z0-9-]+'
+    note: FAKE - a made-up link scheme for a raw chat record
+  - id: fx-key-shape
+    category: credentials
+    kind: regex
+    case_sensitive: true
+    pattern: '{wl}EXK_[A-Z0-9]{20}{wr}'
+    note: FAKE - a made-up key shape (prefix EXK_ then 20 capitals or digits)
+  - id: fx-record-number
+    category: students
+    kind: regex
+    case_sensitive: true
+    pattern: '(?<![0-9.,/A-Za-z])\d{7,10}(?![0-9A-Za-z]|[.,/]\d)'
+    note: FAKE - a standalone 7 to 10 digit record number; takes '/' then a digit as NOT a boundary
+  - id: fx-health-phrase
+    category: health
+    kind: word
+    case_sensitive: false
+    pattern: Placeholder Clinic Visit
+    note: FAKE - an invented multi-word phrase (the hard-wrap tests use it)

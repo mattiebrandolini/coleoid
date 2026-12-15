@@ -1,0 +1,17 @@
+# FICTIONAL private list for the decode and reading tests. Every entry is an
+# INVENTED placeholder (Alex Example, example-host); none is a real person
+# or machine.
+version: 1
+entries:
+  - id: fake-person
+    category: identity
+    kind: name
+    case_sensitive: false
+    pattern: Alex Example
+    note: FAKE person
+  - id: fake-machine
+    category: infrastructure
+    kind: name
+    case_sensitive: false
+    pattern: example-host
+    note: FAKE machine name

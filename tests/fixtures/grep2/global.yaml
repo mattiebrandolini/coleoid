@@ -1,0 +1,36 @@
+# FICTIONAL base list for the decode and reading tests (tests/test_grep_*
+# reading suites). Every entry is an INVENTED placeholder: no real place,
+# person, host, path or number. Loaded explicitly with
+# runner.load_lists(lists_dir=<this dir>, private_path=<this dir>/private.yaml).
+version: 1
+entries:
+  - id: fake-area-place
+    category: infrastructure
+    kind: regex
+    case_sensitive: false
+    pattern: '{wl}(?:zorbland|quuxia|zq)/[a-z][a-z0-9_-]*(?:/[a-z][a-z0-9_-]*)?{wr}'
+    note: FAKE - a made-up Area/Place shape (areas Zorbland, Quuxia, ZQ) that needs a real slash
+  - id: fake-id-number
+    category: identity
+    kind: regex
+    case_sensitive: true
+    pattern: '(?<![A-Za-z0-9/])[0-9]{7,10}(?![A-Za-z0-9/])'
+    note: FAKE - a 7 to 10 digit test number such as 1234567, bounded like a word; a slash beside it reads as a path, so the slash is its boundary too
+  - id: fake-home-path
+    category: paths
+    kind: regex
+    case_sensitive: true
+    pattern: '~/zorbdir{wr}'
+    note: FAKE - a made-up directory under a home directory
+  - id: fake-private-dir
+    category: paths
+    kind: literal
+    case_sensitive: true
+    pattern: /srv/zorbq-private/
+    note: FAKE - a made-up private directory
+  - id: fake-codeword
+    category: internal-name
+    kind: word
+    case_sensitive: false
+    pattern: zorblaxq
+    note: FAKE - a made-up internal codeword

@@ -1,0 +1,12 @@
+# Per-project additions, loaded with --project example. INVENTED placeholders.
+version: 1
+entries:
+  - id: example-codename
+    category: internal-name
+    kind: word
+    case_sensitive: false
+    pattern: Project Placeholder
+    note: FAKE - an internal codename that must not appear in public text
+allowlist:
+  - span: Project Placeholder Public Edition
+    reason: FAKE - the released product name, which is public
